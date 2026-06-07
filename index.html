@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Khôlle — CPGE Anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;--accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;--blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;--card:#faf8f4;--border:#d8d4ca}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+  nav{background:var(--ink);padding:0 1.5rem;display:flex;align-items:center;gap:1.5rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 .75rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+  .hero{background:var(--ink);color:#f5f2eb;padding:3.5rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4.5vw,3rem);margin-bottom:.4rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero .sub{color:#a8a49c;font-size:.9rem;max-width:620px;margin:.5rem auto 0;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:2px;margin-bottom:.8rem;position:relative}
+  .hero .timing{display:flex;gap:1rem;justify-content:center;margin-top:1.2rem;flex-wrap:wrap}
+  .timing-block{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:.6rem 1.1rem;text-align:center;min-width:120px}
+  .timing-block .tb-time{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--accent2)}
+  .timing-block .tb-label{font-size:.72rem;color:#a8a49c;letter-spacing:.04em}
+
+  .progress-bar{background:var(--bg2);padding:.8rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);font-size:.78rem;color:var(--ink3)}
+  .progress-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s;width:0%}
+  .progress-label{font-weight:700;color:var(--accent);min-width:3rem;text-align:right}
+
+  .container{max-width:960px;margin:0 auto;padding:2rem 1.5rem 4rem}
+  .module-tabs{display:flex;gap:.4rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.45rem 1rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-header{margin-bottom:1.4rem}
+  .section-header .eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.7rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.4rem;font-size:.9rem}
+
+  .explain-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:1.3rem 1.5rem;margin-bottom:1.1rem}
+  .explain-card.blue{border-left-color:var(--blue)}
+  .explain-card.green{border-left-color:var(--green)}
+  .explain-card.purple{border-left-color:var(--purple)}
+  .explain-card.orange{border-left-color:var(--orange)}
+  .explain-card.teal{border-left-color:var(--teal)}
+  .explain-card h3{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+  .num{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;color:#fff}
+  .num.red{background:var(--accent)}.num.blue{background:var(--blue)}.num.green{background:var(--green)}.num.purple{background:var(--purple)}.num.teal{background:var(--teal)}.num.orange{background:var(--orange)}
+  .explain-card p,.explain-card .ex{color:var(--ink2);font-size:.9rem;margin-top:.35rem;line-height:1.9}
+  .explain-card .ex em{color:var(--ink3);font-style:italic}
+  .explain-card .ex strong{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.85rem}
+
+  /* ARTICLE PRESS */
+  .article-box{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1.2rem 0 2rem}
+  .article-header{background:var(--ink);padding:1rem 1.4rem}
+  .article-header .pub{font-size:.68rem;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+  .article-header h3{font-family:'DM Serif Display',serif;font-size:1.3rem;color:#fff;line-height:1.3}
+  .article-header .meta{font-size:.78rem;color:#a8a49c;margin-top:.3rem}
+  .article-body{padding:1.3rem 1.5rem;font-size:.88rem;line-height:1.85;color:var(--ink2)}
+  .article-body p{margin-bottom:.9rem}
+  .article-body p:last-child{margin-bottom:0}
+  .article-wc{display:inline-block;background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:.15rem .5rem;font-size:.7rem;color:var(--ink3);margin-top:.6rem}
+
+  /* ANNOTATED KHÔLLE */
+  .kholle-block{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1.2rem 0 1.8rem}
+  .kholle-row{border-bottom:1px solid var(--border)}
+  .kholle-row:last-child{border-bottom:none}
+  .kholle-label{padding:.5rem 1rem;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
+  .kholle-content{padding:.7rem 1rem 1rem;font-size:.87rem;line-height:1.75;color:var(--ink2)}
+  .kholle-content em{font-style:italic;color:var(--ink3)}
+  .kholle-content .formula{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--blue);background:#eef4ff;padding:.25rem .5rem;border-radius:3px;display:inline}
+  .kholle-content .annot{font-size:.78rem;color:var(--ink3);font-style:italic;border-left:2px solid var(--gold);padding-left:.5rem;margin-top:.4rem}
+  .kr-intro .kholle-label{background:#eef4ff;color:var(--blue)}
+  .kr-dev .kholle-label{background:#f0fff8;color:var(--green)}
+  .kr-concl .kholle-label{background:#f8f0ff;color:var(--purple)}
+  .kr-comm .kholle-label{background:#fff5f0;color:var(--accent)}
+
+  /* VOCAB TABLE */
+  .vocab-table{width:100%;border-collapse:collapse;margin:1rem 0 1.6rem;font-size:.82rem}
+  .vocab-table th{padding:.6rem .9rem;text-align:left;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;background:var(--blue);color:#fff}
+  .vocab-table td{padding:.7rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+  .vocab-table tr:last-child td{border-bottom:none}
+  .vocab-table td:nth-child(1){font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;color:var(--blue);background:#eef4ff;width:35%}
+  .vocab-table td:nth-child(2){font-size:.82rem;color:var(--ink2);background:var(--bg2);width:65%;font-style:italic}
+  .vocab-table tr:nth-child(even) td:nth-child(2){background:var(--card)}
+
+  /* INTENSIFIER TABLE */
+  .int-table{width:100%;border-collapse:collapse;margin:1rem 0 1.6rem;font-size:.82rem}
+  .int-table th{padding:.6rem .9rem;text-align:left;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  .int-table th:nth-child(1){background:var(--purple);color:#fff;width:25%}
+  .int-table th:nth-child(2){background:var(--green);color:#fff;width:35%}
+  .int-table th:nth-child(3){background:var(--accent);color:#fff;width:40%}
+  .int-table td{padding:.7rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+  .int-table tr:last-child td{border-bottom:none}
+  .int-table td:nth-child(1){font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;color:var(--purple);background:#f8f0ff}
+  .int-table td:nth-child(2){font-size:.82rem;color:var(--green);background:#f0fff8;font-style:italic}
+  .int-table td:nth-child(3){font-size:.82rem;color:var(--accent);background:#fff5f0;font-style:italic}
+
+  /* FORMULA GRID */
+  .formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0 1.6rem}
+  .formula-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.9rem 1rem}
+  .formula-card .fc-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+  .formula-card .fc-text{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--blue);margin-bottom:.3rem;line-height:1.6}
+  .formula-card .fc-note{font-size:.76rem;color:var(--ink3);font-style:italic}
+  @media(max-width:560px){.formula-grid{grid-template-columns:1fr}}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:.9rem 1.2rem;margin:.9rem 0 1.4rem;font-size:.87rem;color:#5a4a10;display:flex;gap:.6rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:.9rem 1.2rem;margin:.9rem 0 1.4rem;font-size:.87rem;color:#5a2010;display:flex;gap:.6rem}
+  .tip-icon{font-size:1rem;flex-shrink:0;margin-top:.1rem}
+  .divider{border:none;border-top:2px solid var(--border);margin:2rem 0}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.8rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 1.3rem;display:flex;align-items:center;gap:.7rem}
+  .exercise-header .step-badge{background:var(--ink);color:#f5f2eb;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:3px}
+  .exercise-header h4{font-size:.88rem;font-weight:700}
+  .exercise-body{padding:1.3rem}
+  .quiz-item{margin-bottom:1.3rem;padding-bottom:1.3rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.25rem}
+  .quiz-item .q-text{font-size:.9rem;color:var(--ink);margin-bottom:.45rem;line-height:1.5}
+  .quiz-item .q-hint{font-size:.76rem;color:var(--ink3);font-style:italic;margin-bottom:.5rem}
+  .mcq-options{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.45rem}
+  .mcq-opt{display:flex;align-items:flex-start;gap:.55rem;padding:.45rem .85rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.86rem;color:var(--ink2);background:var(--bg);line-height:1.4}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+  .blank-input{font-family:'JetBrains Mono',monospace;font-size:.85rem;border:2px solid var(--border);background:var(--bg);border-radius:4px;padding:.3rem .55rem;min-width:200px;color:var(--ink);outline:none;transition:border-color .2s}
+  .blank-input:focus{border-color:var(--accent)}
+  .blank-input.correct{border-color:var(--green);background:#f0fff4}
+  .blank-input.incorrect{border-color:#c0392b;background:#fff5f5}
+  .theme-input{width:100%;border:2px solid var(--border);border-radius:4px;padding:.55rem .75rem;font-family:'JetBrains Mono',monospace;font-size:.83rem;color:var(--ink);background:var(--bg);resize:vertical;min-height:52px;outline:none;transition:border-color .2s;line-height:1.5}
+  .theme-input:focus{border-color:var(--accent)}
+  .feedback{margin-top:.4rem;font-size:.8rem;padding:.35rem .75rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem 1.2rem;border-radius:4px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+  .score-block{text-align:center;padding:1.3rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:2.8rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.82rem;color:var(--ink3);margin-top:.25rem}
+  .score-msg{font-size:.9rem;font-weight:700;margin-top:.4rem}
+  .module-nav{display:flex;justify-content:space-between;margin-top:2rem;gap:1rem}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">CPGE — Méthodologie</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('article',this)">① Article</a>
+    <a href="#" class="nav-link" onclick="showMod('compterendu',this)">② Compte rendu</a>
+    <a href="#" class="nav-link" onclick="showMod('commentaire',this)">③ Commentaire</a>
+    <a href="#" class="nav-link" onclick="showMod('outils',this)">④ Outils</a>
+    <a href="#" class="nav-link" onclick="showMod('vocab',this)">⑤ Vocabulaire</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Méthodologie orale — BCE / ECRICOME</div>
+  <h1>La <em>Khôlle</em> en Anglais</h1>
+  <p class="sub">Compte rendu · Commentaire · Entretien. Une méthode rigoureuse et un vocabulaire précis pour convaincre le jury en 20 minutes.</p>
+  <div class="timing">
+    <div class="timing-block"><div class="tb-time">~5'</div><div class="tb-label">Compte rendu</div></div>
+    <div class="timing-block"><div class="tb-time">~5'</div><div class="tb-label">Commentaire</div></div>
+    <div class="timing-block"><div class="tb-time">~10'</div><div class="tb-label">Entretien</div></div>
+    <div class="timing-block"><div class="tb-time">20'</div><div class="tb-label">TOTAL</div></div>
+  </div>
+</div>
+
+<div class="progress-bar">
+  <span>Progression</span>
+  <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+  <span class="progress-label" id="progressLabel">0%</span>
+</div>
+
+<div class="container">
+<div class="module-tabs">
+  <button class="module-tab active" onclick="showMod('article',this)">① Support : l'article</button>
+  <button class="module-tab" onclick="showMod('compterendu',this)">② Compte rendu</button>
+  <button class="module-tab" onclick="showMod('commentaire',this)">③ Commentaire</button>
+  <button class="module-tab" onclick="showMod('outils',this)">④ Outils</button>
+  <button class="module-tab" onclick="showMod('vocab',this)">⑤ Vocabulaire</button>
+</div>
+
+<!-- ═══ MODULE 1 — ARTICLE ════════════════════════════════ -->
+<div id="mod-article" class="module-panel active">
+  <div class="section-header">
+    <div class="eyebrow">Module 1 — Le support de travail</div>
+    <h2>L'article de presse — support de toute la méthode</h2>
+    <p>Cet article sera utilisé tout au long du module pour illustrer les techniques de compte rendu, de commentaire et d'entretien. Lis-le attentivement — tu auras besoin de chaque paragraphe.</p>
+  </div>
+
+  <div class="article-box">
+    <div class="article-header">
+      <div class="pub">The Economic Observer — Special Report</div>
+      <h3>The Creative Threat: How Artificial Intelligence Is Reshaping Work and Human Ingenuity</h3>
+      <div class="meta">By our Economics Correspondent &nbsp;·&nbsp; Published June 2025 &nbsp;·&nbsp; ~450 words</div>
+    </div>
+    <div class="article-body">
+      <p>When a major Hollywood studio announced in early 2025 that it would use artificial intelligence to generate background music for a series of high-budget productions, the decision sparked immediate outrage among composers, musicians and creative professionals worldwide. The backlash was fierce — but it also revealed something more fundamental than wounded pride: a growing awareness that AI is no longer simply automating physical or clerical tasks. It is now encroaching on domains long considered uniquely human.</p>
+
+      <p>The economic data are unambiguous. According to a 2024 McKinsey Global Institute report, approximately 40% of current work activities in advanced economies could be automated using existing AI technologies — a figure that rises to nearly 60% when generative AI tools such as large language models are factored in. Sectors once considered immune — law, medicine, creative writing, software engineering — are all experiencing significant disruption. Goldman Sachs estimated in 2023 that 300 million full-time jobs globally could be displaced by AI-driven automation within a decade.</p>
+
+      <p>Yet the picture is more nuanced than these alarming statistics suggest. Labour economists point to what they call the "augmentation paradox": in many sectors, AI does not replace human workers so much as it redefines what those workers actually do. A radiologist, for instance, is no longer primarily a pattern-recognition specialist — a task at which AI now consistently outperforms humans — but increasingly a clinical interpreter, ethicist and patient communicator. Similarly, architects and designers who have embraced AI-assisted tools report spending less time on technical drafting and more on conceptual vision and client relationships.</p>
+
+      <p>The creative industries present a particularly complex case. While AI-generated art, music and written content have flooded the market at unprecedented speed, many practitioners argue that this has intensified rather than diminished demand for authentically human creative work. The 2023 Hollywood writers' strike — which explicitly cited AI as a threat to professional livelihoods — nonetheless ended with writers securing stronger contractual protections, not redundancy notices. The question, then, is not whether AI will transform creative work, but how quickly institutions, regulations and individuals will adapt.</p>
+
+      <p>What remains deeply uncertain is who will bear the costs of this transition. Historically, technological disruptions have created new industries and employment opportunities — but not always for the same workers, in the same places, or on the same timescale. The risk is not that AI will make humans obsolete, but that the benefits of AI-driven productivity will be captured overwhelmingly by a small number of technology companies and their shareholders, while the social and professional costs fall disproportionately on workers with fewer resources to adapt.</p>
+
+      <p>The challenge for policymakers, educators and businesses alike is therefore not to resist technological change — a futile endeavour — but to ensure that its gains are distributed equitably and that workers are equipped with the skills, support and protections they need to navigate a rapidly shifting landscape.</p>
+      <span class="article-wc">~450 mots</span>
+    </div>
+  </div>
+
+  <div class="explain-card blue">
+    <h3><span class="num blue">!</span> Comment utiliser cet article dans la suite du module</h3>
+    <div class="ex">
+      Le module 2 (Compte rendu) te montrera comment présenter et synthétiser cet article à l'oral.<br>
+      Le module 3 (Commentaire) te montrera comment construire ta propre réponse à la question que tu auras posée.<br>
+      Le module 4 (Outils) te donnera les formules pour présenter un document, gérer le temps et répondre au jury.<br>
+      Le module 5 (Vocabulaire) te donnera le vocabulaire précis tiré de tes docs de référence.
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <span></span>
+    <button class="btn btn-primary" onclick="showMod('compterendu',document.querySelectorAll('.module-tab')[1])">Suivant : Compte rendu →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 2 — COMPTE RENDU ════════════════════════ -->
+<div id="mod-compterendu" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 2 — La première prise de parole (~5 min)</div>
+    <h2>Le compte rendu — reconstruire l'argumentaire du document</h2>
+    <p>Le compte rendu n'est pas un résumé. C'est une reconstruction organisée de l'argumentaire du document, en reformulant systématiquement — et en y ajoutant ta propre structure logique.</p>
+  </div>
+
+  <div class="explain-card">
+    <h3><span class="num red">!</span> La structure du compte rendu</h3>
+    <div class="ex">
+      <strong>1. Introduction</strong> — contextualisation brève + ce que traite le document<br>
+      <strong>2. Développement</strong> — reconstruction de l'argumentaire par parties (PEEL à l'oral)<br>
+      <strong>3. Conclusion-transition</strong> — résumé des grandes idées + problématique HOW/WHY/TO WHAT EXTENT annoncée à voix haute
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <span class="tip-icon">⚠️</span>
+    <div><strong>Les deux interdits absolus :</strong><br>
+    ❌ Commencer par <em>"This text deals with…"</em> ou <em>"This video is about…"</em><br>
+    ❌ Commencer directement par le sujet sans aucune contextualisation<br><br>
+    ✅ Toujours commencer par une phrase de contextualisation — même courte, même générale — avant de nommer le document.</div>
+  </div>
+
+  <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;margin:1.2rem 0 .7rem;color:var(--blue)">Exemple complet annoté — basé sur l'article "The Creative Threat"</h3>
+
+  <div class="kholle-block">
+    <div class="kholle-row kr-intro">
+      <div class="kholle-label">① INTRODUCTION (~30-45 secondes)</div>
+      <div class="kholle-content">
+        <p><em>"In a context where the rise of artificial intelligence is profoundly reshaping labour markets worldwide, a recent article published in The Economic Observer investigates both the economic and creative implications of this transformation. The piece examines whether AI represents a genuine existential threat to employment and human creativity, or whether its disruptive potential has been overstated."</em></p>
+        <div class="annot">→ La phrase d'accroche contextualise sans nommer immédiatement le doc. On dit ensuite rapidement CE que traite le document et À QUELLE QUESTION il répond.</div>
+      </div>
+    </div>
+    <div class="kholle-row kr-dev">
+      <div class="kholle-label">② DÉVELOPPEMENT — Partie 1 (~60-75 secondes)</div>
+      <div class="kholle-content">
+        <p><em>"The article first establishes the scale of the disruption. Drawing on data from the McKinsey Global Institute and Goldman Sachs, it highlights that up to forty percent of work activities in advanced economies could be automated, with as many as three hundred million jobs at risk globally within a decade. What the author stresses is that this disruption is no longer confined to manual or clerical work — it now encroaches on sectors such as law, medicine and creative industries that were long considered immune. This suggests that the scope of AI's impact is both broader and deeper than previously anticipated."</em></p>
+        <div class="annot">→ PEEL à l'oral : Point (le doc établit l'ampleur de la disruption) + Evidence (données McKinsey, Goldman Sachs) + Explanation (ce qui rend ça significatif) + mini-Link. On reformule systématiquement — on ne cite pas mot à mot.</div>
+      </div>
+    </div>
+    <div class="kholle-row kr-dev">
+      <div class="kholle-label">② DÉVELOPPEMENT — Partie 2 (~60-75 secondes)</div>
+      <div class="kholle-content">
+        <p><em>"However, the article introduces an important nuance through what economists call the 'augmentation paradox'. Rather than simply eliminating jobs, AI appears to redefine them — the example given is that of radiologists, who shift from pattern recognition to clinical interpretation and patient communication. Similarly, architects who use AI tools report devoting more time to conceptual and relational work. The author therefore challenges the simplistic narrative of wholesale replacement, suggesting instead a complex process of professional transformation."</em></p>
+        <div class="annot">→ On introduit la nuance/l'antithèse du doc. On utilise "however" pour signaler le pivot. On reformule le concept clé ("augmentation paradox") en l'expliquant.</div>
+      </div>
+    </div>
+    <div class="kholle-row kr-dev">
+      <div class="kholle-label">② DÉVELOPPEMENT — Partie 3 (~45-60 secondes)</div>
+      <div class="kholle-content">
+        <p><em>"The article concludes on a more political note, raising the question of who will bear the costs of this transition. While acknowledging that technological disruptions historically create new opportunities, the author warns that the benefits of AI-driven productivity may be captured disproportionately by a small number of technology companies, while the social costs fall on workers least equipped to adapt. The challenge, ultimately, is not to resist AI but to govern its deployment equitably."</em></p>
+        <div class="annot">→ Troisième partie du compte rendu : la dimension politique/sociale du doc. On reformule la thèse finale de l'auteur sans la diluer.</div>
+      </div>
+    </div>
+    <div class="kholle-row kr-concl">
+      <div class="kholle-label">③ CONCLUSION-TRANSITION + PROBLÉMATIQUE ANNONCÉE (~30-45 secondes)</div>
+      <div class="kholle-content">
+        <p><em>"In short, this article presents AI as a force of profound but unequal transformation — threatening certain forms of employment while potentially redefining others, and raising urgent questions about the governance of technological change. This leads me to ask: <strong>to what extent do the benefits of artificial intelligence outweigh its social and professional costs, and what role should public policy play in ensuring an equitable transition?</strong>"</em></p>
+        <div class="annot">→ C'est le moment clé : on résume en UNE phrase les grandes idées du doc, puis on pose SA PROPRE QUESTION explicitement à voix haute. HOW / WHY / TO WHAT EXTENT. La question doit porter sur quelque chose QU'ON MAÎTRISE — pas sur ce que le doc a déjà traité.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div><strong>Formules d'introduction pour le compte rendu :</strong><br>
+    <em>In a context where… / At a time when the issue of [X] is increasingly debated… / Following the recent development of… / In the wake of…</em><br><br>
+    <strong>Formules pour articuler les parties :</strong><br>
+    <em>The [article/report/speech] first argues that… / The author then goes on to… / A further point raised is that… / The [piece] concludes by suggesting…</em><br><br>
+    <strong>Formules de reformulation :</strong><br>
+    <em>In other words… / What this means is… / The author's point is that… / This amounts to saying that…</em></div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-header"><div class="eyebrow">Exercices · Module 2</div><h2>Let's practise!</h2></div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Formation</span><h4>Compte rendu — identifier les bons choix</h4></div>
+    <div class="exercise-body">
+      <div id="ex-cr-formation"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkFormation('cr')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetFormation('cr')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-cr-formation"></div>
+    </div>
+  </div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Application</span><h4>Compléter les formules d'introduction et de reformulation</h4></div>
+    <div class="exercise-body">
+      <div id="ex-cr-appli"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkAppli('cr')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetAppli('cr')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-cr-appli"></div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('article',document.querySelectorAll('.module-tab')[0])">← Article</button>
+    <button class="btn btn-primary" onclick="showMod('commentaire',document.querySelectorAll('.module-tab')[2])">Suivant : Commentaire →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 3 — COMMENTAIRE ════════════════════════════ -->
+<div id="mod-commentaire" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 3 — La deuxième prise de parole (~5 min)</div>
+    <h2>Le commentaire — répondre à SA propre question</h2>
+    <p>Le commentaire répond à la problématique que TU as posée à la fin du compte rendu. C'est ton espace de prise de position — structuré en 2-3 parties PEEL, appuyé sur ce que TU sais.</p>
+  </div>
+
+  <div class="explain-card">
+    <h3><span class="num red">!</span> La règle d'or du commentaire</h3>
+    <p>Choisis une problématique que tu maîtrises. Si l'article parle des conséquences de l'IA sur l'emploi, tu peux commenter sur les origines de cette disruption, les solutions possibles, ou le rôle de la régulation. Ce qui compte : <strong>tu dois avoir des arguments, des exemples, des connaissances à mobiliser.</strong></p>
+  </div>
+
+  <div class="explain-card blue">
+    <h3><span class="num blue">1</span> La structure du commentaire</h3>
+    <div class="ex">
+      <strong>Problématique posée :</strong> <em>"To what extent do the benefits of AI outweigh its social costs, and what role should public policy play?"</em><br><br>
+      <strong>Partie I :</strong> L'IA génère des gains de productivité réels mais structurellement inégaux<br>
+      <strong>Partie II :</strong> Les politiques publiques ont un rôle crucial mais tardent à s'adapter<br>
+      <strong>Partie III (si temps) :</strong> Une troisième voie — la formation et l'adaptation comme réponse durable
+    </div>
+  </div>
+
+  <div class="kholle-block">
+    <div class="kholle-row kr-comm">
+      <div class="kholle-label">PARTIE I — PEEL à l'oral (~90 secondes)</div>
+      <div class="kholle-content">
+        <p><em>"It is undeniable that artificial intelligence generates significant economic gains. As evidenced by figures cited in the article — and corroborated by data from the OECD — AI-driven automation consistently boosts productivity in sectors such as manufacturing, finance and healthcare diagnostics. However, as the article rightly points out, these gains tend to accrue overwhelmingly to capital owners and technology companies rather than to the workers whose tasks are automated. This growing concentration of AI benefits raises fundamental questions of distributive justice that go well beyond economics."</em></p>
+        <div class="annot">→ Point (gains réels mais inégaux) + Evidence (OECD, article) + Explanation (concentration des gains = problème de justice) + mini-Link. On utilise ses propres connaissances pour aller plus loin que l'article.</div>
+      </div>
+    </div>
+    <div class="kholle-row kr-comm">
+      <div class="kholle-label">PARTIE II — PEEL à l'oral (~90 secondes)</div>
+      <div class="kholle-content">
+        <p><em>"Public policy has a critical role to play, yet most governments have been slow to respond. The European Union's AI Act — adopted in 2024 — represents a significant step towards regulating high-risk AI applications, particularly in employment and public services. Admittedly, regulation alone cannot address the structural dimensions of the problem. Nevertheless, combining regulatory frameworks with investment in retraining programmes — as has been attempted in Denmark with its 'flexicurity' model — offers a more comprehensive approach. This suggests that the issue is not fundamentally technological but political: the tools exist; what is lacking is the political will to deploy them equitably."</em></p>
+        <div class="annot">→ Exemples précis (EU AI Act 2024, Denmark flexicurity). Formule de concession (Admittedly… Nevertheless). Prise de position en fin de paragraphe.</div>
+      </div>
+    </div>
+    <div class="kholle-row kr-concl">
+      <div class="kholle-label">CONCLUSION DU COMMENTAIRE (~30 secondes)</div>
+      <div class="kholle-content">
+        <p><em>"In conclusion, while the economic benefits of AI are real and measurable, they are not self-distributing. The central challenge is therefore not technological but political — a question of governance, equity and collective choice. Ultimately, the societies that will navigate this transition most successfully will be those that treat AI not as an inevitable force of nature, but as a tool whose deployment can and must be democratically shaped."</em></p>
+        <div class="annot">→ On répond clairement à la problématique posée. Formule de conclusion sans "I". Ouverture sur la dimension politique/démocratique.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-header"><div class="eyebrow">Exercices · Module 3</div><h2>Let's practise!</h2></div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Formation</span><h4>Commentaire — choisir et construire</h4></div>
+    <div class="exercise-body">
+      <div id="ex-comm-formation"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkFormation('comm')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetFormation('comm')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-comm-formation"></div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('compterendu',document.querySelectorAll('.module-tab')[1])">← Compte rendu</button>
+    <button class="btn btn-primary" onclick="showMod('outils',document.querySelectorAll('.module-tab')[3])">Suivant : Outils →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 4 — OUTILS ════════════════════════════════ -->
+<div id="mod-outils" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 4 — Les outils pratiques</div>
+    <h2>Présenter un document · Gérer le temps · Répondre au jury</h2>
+  </div>
+
+  <div class="explain-card blue">
+    <h3><span class="num blue">1</span> Comment présenter un document selon son type</h3>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-card">
+      <div class="fc-label">Article de presse</div>
+      <div class="fc-text">In a context where [thème], a [recent/2024] article published in [source] examines [what]. The piece argues that [main thesis].</div>
+      <div class="fc-note">Ne pas dire "This article talks about". Utiliser: examines / investigates / explores / challenges / argues.</div>
+    </div>
+    <div class="formula-card">
+      <div class="fc-label">Image / Photographie</div>
+      <div class="fc-text">This [photograph/image/cartoon] depicts [what is literally shown]. In the foreground / background, one can see [X]. The overall impression conveyed is one of [Y].</div>
+      <div class="fc-note">Décrire d'abord le littéral, puis interpréter. Jamais: "This image shows us that society is bad."</div>
+    </div>
+    <div class="formula-card">
+      <div class="fc-label">Données chiffrées / graphique</div>
+      <div class="fc-text">According to [source], [X]% of [population] [verb]. This figure is particularly striking in that it suggests [interpretation]. Notably, [Y] has [increased/declined] by [Z]% since [date].</div>
+      <div class="fc-note">Commenter les chiffres — ne pas se contenter de les lire. Toujours interpréter.</div>
+    </div>
+    <div class="formula-card">
+      <div class="fc-label">Discours / allocution</div>
+      <div class="fc-text">In this [speech/address/statement], [speaker] [argues/calls for/warns against] [X]. Speaking in [context], [he/she] contends that [main argument]. The underlying message is that [Y].</div>
+      <div class="fc-note">Identifier la prise de position de l'orateur. Utiliser: contends / urges / stresses / warns.</div>
+    </div>
+    <div class="formula-card">
+      <div class="fc-label">Audio / vidéo</div>
+      <div class="fc-text">In this [recording/documentary/interview], [speaker/presenter] addresses the issue of [X]. The [report/interview] focuses on [main argument], suggesting that [Y].</div>
+      <div class="fc-note">Même structure que la presse. Ne pas dire "In this video we can hear that…"</div>
+    </div>
+    <div class="formula-card">
+      <div class="fc-label">Texte littéraire / extrait</div>
+      <div class="fc-text">This extract from [title] by [author] ([date if known]) explores the theme of [X]. Through the character of [Y], the author [examines/questions/critiques] [Z].</div>
+      <div class="fc-note">Identifier le thème littéraire, pas seulement résumer l'action.</div>
+    </div>
+  </div>
+
+  <div class="explain-card green">
+    <h3><span class="num green">2</span> Gestion du temps et de l'improvisation</h3>
+    <div class="ex">
+      <strong>La règle des 5 minutes :</strong> si tu as 20 minutes de préparation, passe 12-13 min sur le compte rendu et 7-8 min sur le commentaire. Le compte rendu est prioritaire.<br><br>
+      <strong>Si tu n'as pas tout compris :</strong> <em>"While I was not able to follow every detail of the [document], what I was able to gather is that…"</em> — l'honnêteté est mieux vue que l'invention.<br><br>
+      <strong>Si tu perds le fil :</strong> <em>"Let me take a step back for a moment…"</em> ou <em>"To return to my main point…"</em> — ces formules rachètent une hésitation.<br><br>
+      <strong>Si on te pose une question difficile :</strong> <em>"That's an interesting point. I would tend to think that…"</em> ou <em>"I'm not entirely certain, but it seems to me that…"</em>
+    </div>
+  </div>
+
+  <div class="explain-card purple">
+    <h3><span class="num purple">3</span> Répondre aux questions du jury</h3>
+    <div class="ex">
+      <strong>Reformuler la question avant de répondre :</strong><br>
+      <em>"If I understand correctly, you are asking whether… In that case, I would argue that…"</em><br><br>
+      <strong>Exprimer une nuance :</strong><br>
+      <em>"It depends to a large extent on… / That is largely a question of… / One would need to distinguish between X and Y here."</em><br><br>
+      <strong>Concéder un point :</strong><br>
+      <em>"You raise a valid point. Admittedly, [X]. However, one must also consider that [Y]."</em><br><br>
+      <strong>Ne pas savoir :</strong><br>
+      <em>"I must confess I am not entirely sure about that specific point. What I can say with more confidence is that…"</em><br><br>
+      <strong>Défendre sa position :</strong><br>
+      <em>"I take your point, but I would still maintain that… / With respect, I would argue that the evidence suggests otherwise."</em>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-header"><div class="eyebrow">Exercices · Module 4</div><h2>Let's practise!</h2></div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Formation</span><h4>Outils — choisir la bonne formule selon la situation</h4></div>
+    <div class="exercise-body">
+      <div id="ex-outils-formation"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkFormation('outils')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetFormation('outils')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-outils-formation"></div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('commentaire',document.querySelectorAll('.module-tab')[2])">← Commentaire</button>
+    <button class="btn btn-primary" onclick="showMod('vocab',document.querySelectorAll('.module-tab')[4])">Suivant : Vocabulaire →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 5 — VOCABULAIRE ════════════════════════════ -->
+<div id="mod-vocab" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 5 — Vocabulaire de référence</div>
+    <h2>Formules, intensificateurs et verbes d'opinion</h2>
+    <p>Issu de tes documents de référence : connecteurs logiques, verbes d'expression d'opinion, intensificateurs et adoucisseurs Cambridge. À intégrer progressivement dans le compte rendu et le commentaire.</p>
+  </div>
+
+  <div class="explain-card blue">
+    <h3><span class="num blue">1</span> Formules d'introduction et de contextualisation (vocab_kholles)</h3>
+  </div>
+  <table class="vocab-table">
+    <tr><th>Expression anglaise</th><th>Sens / Utilisation</th></tr>
+    <tr><td>In a context of… / In a context where…</td><td>Pour contextualiser — remplace "In today's world"</td></tr>
+    <tr><td>At a time when the issue of [X] is increasingly debated</td><td>Accroche temporelle soutenue</td></tr>
+    <tr><td>In the wake of [event]</td><td>"En raison de / À la suite de" — très utile pour l'accroche</td></tr>
+    <tr><td>Following the recent/dramatic development of…</td><td>Contextualisation avec adjectif intensificateur</td></tr>
+    <tr><td>What is really at stake here is…</td><td>Pour entrer dans le vif — "ce qui est vraiment en jeu"</td></tr>
+    <tr><td>[X] has long been a bone of contention</td><td>"a longtemps été un point de discorde" — très utile en intro commentaire</td></tr>
+    <tr><td>It is universally acknowledged that…</td><td>"il est reconnu que" — pour un Point fort</td></tr>
+    <tr><td>The question at hand is…</td><td>"La question qui se pose est" — pour annoncer la problématique</td></tr>
+    <tr><td>Indeed, a closer examination will show to what extent…</td><td>Pour annoncer le commentaire après la problématique</td></tr>
+    <tr><td>Aside from [X], what is really at stake is…</td><td>Pour recentrer l'attention sur l'essentiel</td></tr>
+  </table>
+
+  <div class="explain-card purple">
+    <h3><span class="num purple">2</span> Intensificateurs et adoucisseurs (Cambridge — English Collocations in Use)</h3>
+    <p>Ces adverbes permettent de nuancer précisément tes affirmations. Attention aux collocations — tous ne vont pas avec tous les adjectifs.</p>
+  </div>
+  <table class="int-table">
+    <tr><th>Adverbe</th><th>Collocations ✅</th><th>Exemples en contexte khôlle</th></tr>
+    <tr><td>deeply</td><td>concerned, troubled, flawed, divided, offensive</td><td><em>This approach is deeply flawed, as it fails to account for…</em></td></tr>
+    <tr><td>thoroughly</td><td>ashamed, convinced, enjoyed, examined</td><td><em>The author is thoroughly convinced that regulation is the only solution.</em></td></tr>
+    <tr><td>utterly</td><td>absurd, ridiculous, wrong, convinced, pointless</td><td><em>The claim that AI will eliminate all jobs is utterly absurd.</em></td></tr>
+    <tr><td>wildly</td><td>exaggerated, inaccurate, optimistic, popular</td><td><em>Early predictions of AI's impact proved wildly exaggerated.</em></td></tr>
+    <tr><td>highly</td><td>unlikely, educated, recommended, skilled, controversial</td><td><em>It is highly unlikely that all displaced workers will find equivalent employment.</em></td></tr>
+    <tr><td>strongly</td><td>influenced, recommended, opposed, suggest</td><td><em>The evidence strongly suggests a widening gap between AI winners and losers.</em></td></tr>
+    <tr><td>greatly</td><td>appreciated, influenced, reduced, exaggerated</td><td><em>The pace of change has greatly exceeded policy-makers' capacity to respond.</em></td></tr>
+    <tr><td>slightly</td><td>different, concerned, surprising, misleading</td><td><em>The article's conclusion is slightly misleading in that it downplays…</em></td></tr>
+    <tr><td>completely / entirely / totally</td><td>different, dependent, separate, wrong</td><td><em>The two phenomena are not entirely separate — they are deeply interconnected.</em></td></tr>
+  </table>
+
+  <div class="explain-card green">
+    <h3><span class="num green">3</span> Verbes d'opinion et d'argumentation (How to express your opinion)</h3>
+  </div>
+  <table class="vocab-table">
+    <tr><th>Verbe / formule</th><th>Sens / nuance en contexte khôlle</th></tr>
+    <tr><td>I am under the impression that…</td><td>Opinion personnelle nuancée — moins assertif que "I think"</td></tr>
+    <tr><td>I must say / admit that…</td><td>Concession avec engagement — très utile face au jury</td></tr>
+    <tr><td>I am convinced that / I firmly believe that…</td><td>Prise de position forte — à réserver aux arguments centraux</td></tr>
+    <tr><td>To my mind / In my view…</td><td>Opinion personnelle soutenue — préférable à "in my opinion"</td></tr>
+    <tr><td>One could argue that… / One might contend that…</td><td>Prise de position impersonnelle — idéale pour éviter "I"</td></tr>
+    <tr><td>I would tend to think that…</td><td>Opinion nuancée, idéale face au jury pour une question difficile</td></tr>
+    <tr><td>As far as I am concerned…</td><td>Transition vers sa propre position — "en ce qui me concerne"</td></tr>
+    <tr><td>I don't entirely agree with…</td><td>Désaccord poli — parfait pour contester le jury avec tact</td></tr>
+    <tr><td>I see things rather differently…</td><td>Désaccord avec le document ou le jury, très poli</td></tr>
+    <tr><td>With respect, I would argue that…</td><td>Désaccord respectueux mais ferme — montre une vraie prise de position</td></tr>
+  </table>
+
+  <div class="explain-card orange">
+    <h3><span class="num orange">4</span> Adverbes de commentaire (vocab_kholles)</h3>
+    <div class="ex">
+      Ces adverbes, placés en début de phrase ou entre virgules, élèvent immédiatement le registre du commentaire :<br><br>
+      <em><strong>Admittedly</strong></em> — Certes (concession) | <em><strong>Arguably</strong></em> — On peut soutenir que | <em><strong>Undeniably</strong></em> — Indéniablement<br>
+      <em><strong>Paradoxically</strong></em> — Paradoxalement | <em><strong>Ironically</strong></em> — Ironiquement | <em><strong>Significantly</strong></em> — De manière significative<br>
+      <em><strong>Presumably</strong></em> — Vraisemblablement | <em><strong>Ultimately</strong></em> — En fin de compte | <em><strong>Justifiably</strong></em> — À juste titre
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-header"><div class="eyebrow">Exercices · Module 5</div><h2>Let's practise!</h2></div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Formation</span><h4>Vocabulaire — choisir le bon terme selon la nuance</h4></div>
+    <div class="exercise-body">
+      <div id="ex-vocab-formation"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkFormation('vocab')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetFormation('vocab')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-vocab-formation"></div>
+    </div>
+  </div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Application</span><h4>Reformuler des phrases de compte rendu avec le vocabulaire de ce module</h4></div>
+    <div class="exercise-body">
+      <div id="ex-vocab-appli"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkAppli('vocab')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetAppli('vocab')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-vocab-appli"></div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('outils',document.querySelectorAll('.module-tab')[3])">← Outils</button>
+    <span></span>
+  </div>
+</div>
+
+</div>
+
+<script>
+const DATA = {
+  cr: {
+    formation: [
+      {q:"Par quoi NE DOIT-ON PAS commencer un compte rendu ?",opts:["Par une contextualisation générale","Par 'This article deals with…' ou 'This text is about…'","Par une référence à l'actualité","Par la source du document"],ans:1},
+      {q:"La conclusion du compte rendu doit :",opts:["Résumer tous les arguments du doc mot à mot","Poser une problématique HOW/WHY/TO WHAT EXTENT annoncée à voix haute","Introduire le commentaire sans mentionner de question","Reprendre l'introduction"],ans:1},
+      {q:"Dans le développement du compte rendu, on doit :",opts:["Citer des passages exacts du document","Reformuler systématiquement en reconstruisant l'argumentaire","Donner son opinion personnelle sur le doc","Ignorer les parties qu'on n'a pas comprises"],ans:1},
+      {q:"La problématique du commentaire doit :",opts:["Porter sur ce que le doc a déjà traité","Porter sur quelque chose qu'on maîtrise et qui prolonge le doc","Être formulée en français puis traduite","Commencer par 'I think that'"],ans:1},
+      {q:"Quelle formule d'introduction est correcte ?",opts:["In today's world, AI is everywhere and it is changing everything.","In a context where AI is reshaping labour markets worldwide, a recent article examines…","This article deals with AI and employment.","Firstly, I will talk about what the article says."],ans:1},
+      {q:"Si on n'a pas tout compris dans le document, on doit :",opts:["Inventer des informations cohérentes","Dire 'While I was not able to follow every detail, what I gathered is that…'","Ne pas mentionner les parties incomprises","Demander au jury de répéter"],ans:1},
+      {q:"La reformulation dans le compte rendu sert à :",opts:["Montrer qu'on a un vocabulaire différent de l'auteur","Éviter le plagiat","Prouver qu'on a compris ET qu'on peut reconstruire l'argumentaire","Corriger les erreurs de l'auteur"],ans:2},
+      {q:"Le compte rendu dure environ :",opts:["2-3 minutes","5 minutes (peut varier légèrement)","8 minutes","Aussi longtemps que nécessaire"],ans:1},
+    ],
+    appli: [
+      {fr:"___ where the issue of AI is increasingly debated, this article examines… [formule d'accroche]",hint:"In a context / At a time",ans:"In a context",accept:["in a context","at a time"]},
+      {fr:"The author ___ argues that AI threatens creative industries. [verbe de compte rendu]",hint:"then goes on to / further / subsequently",ans:"then goes on to",accept:["then goes on to","further","subsequently","also","moreover"]},
+      {fr:"___ other words, the author's position is that governance matters more than technology. [reformulation]",hint:"In other words / To put it differently",ans:"In other words,",accept:["in other words","to put it differently","that is to say"]},
+      {fr:"This ___ me to ask: to what extent can public policy manage this transition? [transition problématique]",hint:"leads / brings",ans:"leads",accept:["leads","brings"]},
+      {fr:"The article ___ by suggesting that the challenge is political, not technological. [verbe de synthèse]",hint:"concludes / ends / closes",ans:"concludes",accept:["concludes","ends","closes","finishes"]},
+      {fr:"___ the author rightly points out, the disruption extends beyond manual labour. [référence à l'auteur]",hint:"As / As the author argues",ans:"As",accept:["as","as the author points out","as the piece notes"]},
+    ]
+  },
+  comm: {
+    formation: [
+      {q:"Le commentaire répond à :",opts:["La question posée par le jury","La problématique que l'étudiant lui-même a posée à la fin du compte rendu","La thèse principale de l'article","Une question imposée par le programme"],ans:1},
+      {q:"La problématique du commentaire doit :",opts:["Porter exactement sur le contenu de l'article","Porter sur quelque chose que l'étudiant maîtrise, qui prolonge le doc","Être identique à la problématique du doc","Commencer par 'I will discuss'"],ans:1},
+      {q:"Dans le commentaire, on peut :",opts:["Uniquement utiliser les informations de l'article","Utiliser ses propres connaissances, exemples et arguments","Lire ses notes préparées","Répéter le compte rendu en l'enrichissant"],ans:1},
+      {q:"'Admittedly, AI has created new jobs. Nevertheless, the net effect is negative.' — c'est une formule de :",opts:["Illustration","Concession soutenue","Introduction","Reformulation"],ans:1},
+      {q:"Le commentaire se structure en :",opts:["Autant de parties que l'article","2-3 parties PEEL, construites depuis la problématique","Un seul long argument sans division","Introduction + exemples + conclusion"],ans:1},
+      {q:"'It is therefore clear that the issue is not technological but political.' — c'est une formule de :",opts:["Point (début de paragraphe)","Evidence (exemple)","Link (fin de paragraphe, retour à la problématique)","Introduction"],ans:2},
+      {q:"La conclusion du commentaire doit :",opts:["Répéter la problématique sans y répondre","Répondre clairement à la problématique posée + ouvrir","Introduire un nouveau sujet","Résumer l'article"],ans:1},
+      {q:"Pour donner son opinion sans utiliser 'I' dans le commentaire :",opts:["We think that…","It would appear that… / One is led to conclude that…","My opinion is that…","Everybody knows that…"],ans:1},
+    ]
+  },
+  outils: {
+    formation: [
+      {q:"Pour présenter un article de presse, quelle formule est correcte ?",opts:["This article talks about AI and jobs.","In a context where AI is reshaping labour markets, a recent article examines…","This text deals with the problem of artificial intelligence.","The journalist writes about employment."],ans:1},
+      {q:"Pour présenter une image, on doit :",opts:["Commencer directement par l'interprétation","Décrire d'abord ce qu'on voit littéralement, puis interpréter","Dire 'This image shows us that society has problems'","Ignorer les détails de l'image"],ans:1},
+      {q:"Si on perd le fil pendant le compte rendu, on dit :",opts:["'Sorry, I forgot what I was saying.'","'Let me take a step back for a moment…' ou 'To return to my main point…'","'I don't know what to say.'","Rien — on fait une pause silencieuse"],ans:1},
+      {q:"Face à une question difficile du jury, on dit :",opts:["'I have no idea.'","'That's an interesting point. I would tend to think that…'","'This question is not relevant.'","'I already answered this question.'"],ans:1},
+      {q:"Pour concéder un point au jury tout en maintenant sa position :",opts:["'You are right, I was wrong.'","'You raise a valid point. Admittedly, [X]. However, [Y].'","'I disagree completely with what you say.'","'That's not what I meant.'"],ans:1},
+      {q:"Pour des données chiffrées, on doit :",opts:["Les lire sans commentaire","Les interpréter : 'This figure is particularly striking in that it suggests…'","Les traduire en français","Donner seulement les chiffres les plus importants"],ans:1},
+      {q:"Pour reformuler une question du jury avant d'y répondre :",opts:["Répéter la question mot pour mot","'If I understand correctly, you are asking whether… In that case, I would argue…'","Ignorer la question et continuer son discours","'Can you repeat the question please?'"],ans:1},
+      {q:"Le rapport temps compte rendu / commentaire en préparation est :",opts:["50% / 50%","80% compte rendu / 20% commentaire","12-13 min compte rendu / 7-8 min commentaire (si 20 min de prépa)","Tout sur le compte rendu"],ans:2},
+    ]
+  },
+  vocab: {
+    formation: [
+      {q:"'The claim that AI will eliminate all jobs is ___ absurd.' — quel intensificateur ?",opts:["highly","deeply","utterly","strongly"],ans:2},
+      {q:"'It is ___ unlikely that all displaced workers will find equivalent employment.' — quel intensificateur ?",opts:["utterly","thoroughly","highly","wildly"],ans:2},
+      {q:"Pour dire 'En raison de ce qu'il s'est passé avec l'IA en 2023' :",opts:["Because of…","In the wake of [what happened with AI in 2023]…","Due to AI problems…","Following AI issues…"],ans:1},
+      {q:"'___, AI has created new jobs. However, the net social cost remains negative.' — quel adverbe ?",opts:["Therefore","Significantly","Admittedly","Presumably"],ans:2},
+      {q:"Pour exprimer une opinion personnelle sans 'I' dans le commentaire :",opts:["I think that…","We believe that…","To my mind… / One could argue that…","My view is that…"],ans:2},
+      {q:"'Early predictions of AI's impact proved ___ exaggerated.' — quel intensificateur ?",opts:["deeply","highly","slightly","wildly"],ans:3},
+      {q:"'With respect, I would ___ that the evidence suggests otherwise.' — quel verbe ?",opts:["think","say","argue","tell"],ans:2},
+      {q:"Pour commencer un commentaire sur l'article sans répéter le compte rendu :",opts:["As we have seen, AI is a problem.","The article said that AI is dangerous.","What is really at stake here goes beyond the economic dimension: it is a question of governance.","In today's world, AI is everywhere."],ans:2},
+    ],
+    appli: [
+      {fr:"'L'auteur affirme que l'IA menace les emplois.' — reformuler avec un verbe soutenu",hint:"contends / argues / maintains / asserts",ans:"The author contends that AI threatens employment.",accept:["contends","argues","maintains","asserts","claims"]},
+      {fr:"'C'est un problème grave.' — reformuler avec un intensificateur Cambridge",hint:"deeply / highly / utterly + adjectif précis",ans:"This is a deeply troubling / highly problematic / utterly serious issue.",accept:["deeply","highly","utterly","thoroughly","profoundly"]},
+      {fr:"'Je pense que la régulation est la solution.' — reformuler sans 'I'",hint:"It would appear / One is led to conclude / To my mind",ans:"It would appear that regulation offers the most viable path forward.",accept:["it would appear","one is led","to my mind","arguably","it seems"]},
+      {fr:"'En raison de la grève des scénaristes en 2023' — formule soutenue",hint:"In the wake of / Following / As a result of",ans:"In the wake of the 2023 Hollywood writers' strike,",accept:["in the wake of","following","as a result of"]},
+      {fr:"'Cependant, on ne peut ignorer le fait que l'IA crée aussi des emplois.' — formule soutenue",hint:"one cannot disregard / admittedly / it would be naive to deny",ans:"One cannot disregard the fact that AI also creates new forms of employment.",accept:["cannot disregard","one cannot","admittedly","it would be naive","cannot ignore"]},
+      {fr:"'C'est ironiquement un avantage pour les travailleurs qualifiés.' — avec adverbe",hint:"Ironically / Paradoxically / Significantly",ans:"Ironically / Paradoxically, this has proved advantageous for highly skilled workers.",accept:["ironically","paradoxically","significantly","arguably","justifiably"]},
+    ]
+  }
+};
+
+function showMod(mod,triggerEl){
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl){
+    if(triggerEl.classList.contains('module-tab')) triggerEl.classList.add('active');
+    else{const idx=['article','compterendu','commentaire','outils','vocab'].indexOf(mod);if(idx>=0)document.querySelectorAll('.module-tab')[idx].classList.add('active');triggerEl.classList.add('active')}
+  }
+  return false;
+}
+
+function renderFormation(mod){
+  const c=document.getElementById('ex-'+mod+'-formation');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].formation.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Question ${i+1}</div><div class="q-text">${item.q}</div>
+    <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+    <div class="feedback" id="fb-${mod}-formation-${i}"></div></div>`).join('');
+}
+
+function renderAppli(mod){
+  const c=document.getElementById('ex-'+mod+'-appli');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].appli.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+    <div class="q-text">${item.fr}</div>
+    <div class="q-hint">💭 ${item.hint}</div>
+    <input class="blank-input" id="appli-${mod}-${i}" placeholder="ta formulation…" autocomplete="off" spellcheck="false" style="min-width:280px">
+    <div class="feedback" id="fb-${mod}-appli-${i}"></div></div>`).join('');
+}
+
+function selectMcq(el){document.querySelectorAll(`[data-q="${el.dataset.q}"]`).forEach(o=>o.classList.remove('selected'));el.classList.add('selected')}
+
+function checkFormation(mod){
+  const items=DATA[mod].formation; let correct=0;
+  items.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${i}"]`);
+    const fb=document.getElementById('fb-'+mod+'-formation-'+i);
+    let chosen=null; opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse correcte : <span class="al">${item.opts[item.ans]}</span>`}
+  });
+  showScore('score-'+mod+'-formation',correct,items.length); updateProgress();
+}
+
+function checkAppli(mod){
+  const items=DATA[mod].appli; let correct=0;
+  items.forEach((item,i)=>{
+    const input=document.getElementById('appli-'+mod+'-'+i);
+    const fb=document.getElementById('fb-'+mod+'-appli-'+i);
+    const val=input.value.trim().toLowerCase().replace(/['']/g,"'");
+    const ok=item.accept.some(a=>val.includes(a.toLowerCase().replace(/['']/g,"'")));
+    if(ok){input.className='blank-input correct';fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{input.className='blank-input incorrect';fb.className='feedback show ko';fb.innerHTML=`✗ Réponse attendue : <span class="al">${item.ans}</span>`}
+  });
+  showScore('score-'+mod+'-appli',correct,items.length); updateProgress();
+}
+
+function resetFormation(mod){const c=document.getElementById('ex-'+mod+'-formation');c.dataset.rendered='';renderFormation(mod);const s=document.getElementById('score-'+mod+'-formation');if(s)s.className='score-block'}
+function resetAppli(mod){const c=document.getElementById('ex-'+mod+'-appli');c.dataset.rendered='';renderAppli(mod);const s=document.getElementById('score-'+mod+'-appli');if(s)s.className='score-block'}
+
+function showScore(id,correct,total){
+  const el=document.getElementById(id);if(!el)return;
+  const pct=Math.round(correct/total*100);
+  const msg=pct>=80?'🎉 Excellent !':pct>=60?'👍 Pas mal !':'💪 Relis le cours.';
+  el.className='score-block show';
+  el.innerHTML=`<div class="score-number">${correct}/${total}</div><div class="score-label">${pct}%</div><div class="score-msg">${msg}</div>`;
+}
+
+function updateProgress(){
+  const ok=document.querySelectorAll('.feedback.ok').length;
+  const total=8+6+8+6+8+8+6;
+  const pct=Math.min(100,Math.round(ok/total*100));
+  document.getElementById('globalProgress').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=pct+'%';
+}
+
+window.onload=function(){
+  ['cr','comm','outils','vocab'].forEach(m=>renderFormation(m));
+  ['cr','vocab'].forEach(m=>renderAppli(m));
+};
+</script>
+</body>
+</html>
